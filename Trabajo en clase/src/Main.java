@@ -1,4 +1,5 @@
 
+
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -16,54 +17,54 @@ public class Main {
         LinearSearch linear = new LinearSearch();
         BinarySearch binary = new BinarySearch();
 
-        System.out.println("--");
-        System.out.println("     RETO DE BUSQUEDA");
-        System.out.println("--");
+        System.out.println("------------------------------");
+        System.out.println("       SEARCH CHALLENGE");
+        System.out.println("------------------------------");
 
-        System.out.println("\nArreglo original:");
+        System.out.println("\nOriginal Array:");
         System.out.println(Arrays.toString(unsortedArray));
 
-        System.out.print("\nIngrese el numero que desea buscar: ");
+        System.out.print("\nEnter the number you want to search for: ");
         int target = scanner.nextInt();
 
         // Linear Search
-        System.out.println("\n--- BUSQUEDA NO BINARIA ---");
+        System.out.println("\n--- NON-BINARY SEARCH ---");
 
         int linearResult = linear.search(unsortedArray, target);
 
-        System.out.println("Algoritmo: Busqueda lineal");
-        System.out.println("Precondicion: No necesita ordenamiento");
-        System.out.println("Complejidad: O(n)");
-        System.out.println("Costo de preparacion: Ninguno");
+        System.out.println("Algorithm: Linear Search");
+        System.out.println("Precondition: Sorting is not required");
+        System.out.println("Complexity: O(n)");
+        System.out.println("Preparation Cost: None");
 
         if (linearResult != -1) {
-            System.out.println("Resultado: Elemento encontrado");
-            System.out.println("Posicion: " + linearResult);
+            System.out.println("Result: Element found");
+            System.out.println("Position: " + linearResult);
         } else {
-            System.out.println("Resultado: Elemento no encontrado");
+            System.out.println("Result: Element not found");
         }
 
         // Binary Search
         int[] sortedArray = unsortedArray.clone();
         Arrays.sort(sortedArray);
 
-        System.out.println("\n--- BUSQUEDA BINARIA ---");
+        System.out.println("\n--- BINARY SEARCH ---");
 
-        System.out.println("Arreglo ordenado:");
+        System.out.println("Sorted Array:");
         System.out.println(Arrays.toString(sortedArray));
 
         int binaryResult = binary.search(sortedArray, target);
 
-        System.out.println("Algoritmo: Busqueda binaria");
-        System.out.println("Precondicion: Arreglo ordenado");
-        System.out.println("Complejidad: O(log n)");
-        System.out.println("Costo de preparacion: O(n log n)");
+        System.out.println("Algorithm: Binary Search");
+        System.out.println("Precondition: Array must be sorted");
+        System.out.println("Complexity: O(log n)");
+        System.out.println("Preparation Cost: O(n log n)");
 
         if (binaryResult != -1) {
-            System.out.println("Resultado: Elemento encontrado");
-            System.out.println("Posicion: " + binaryResult);
+            System.out.println("Result: Element found");
+            System.out.println("Position: " + binaryResult);
         } else {
-            System.out.println("Resultado: Elemento no encontrado");
+            System.out.println("Result: Element not found");
         }
 
         scanner.close();
