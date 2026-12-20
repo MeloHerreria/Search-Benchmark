@@ -1,0 +1,4 @@
+# Compilados y archivos del IDE
+out/
+*.class
+.idea/
